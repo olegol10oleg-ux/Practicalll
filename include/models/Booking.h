@@ -25,7 +25,7 @@ public:
     BookingStatus getStatus() const;
 
     bool isActive() const;
-    int32_t getTotalPrice() const;
+    int64_t getTotalPrice() const;
 
     bool confirm();
     bool cancel();

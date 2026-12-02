@@ -1,4 +1,5 @@
 #include "../include/models/Group.h"
+#include <algorithm>
 
 Group::Group(int32_t id, Excursion *excursion)
     : id(id), excursion(excursion)
@@ -185,7 +186,7 @@ bool Group::markReady()
     {
         return fail("Guide and vehicle must be assigned first");
     }
-    if (getTotalSeats() < excursion->getMinSeats())
+    if (getTotalSeats() < std::max<int32_t>(1, excursion->getMinSeats()))
     {
         return fail("Minimum number of seats is not reached");
     }
@@ -205,7 +206,7 @@ bool Group::start()
     {
         return fail("Group is not ready");
     }
-    if (getTotalSeats() < excursion->getMinSeats())
+    if (getTotalSeats() < std::max<int32_t>(1, excursion->getMinSeats()))
     {
         return fail("Minimum number of seats is no longer reached (cancel the group)");
     }
@@ -246,7 +247,7 @@ bool Group::cancel(const std::string &reason)
 }
 bool Group::cancelIfNotEnoughSeats()
 {
-    if (excursion == nullptr || getTotalSeats() >= excursion->getMinSeats())
+    if (excursion == nullptr || getTotalSeats() >= std::max<int32_t>(1, excursion->getMinSeats()))
     {
         return fail("Minimum number of seats is reached, no need to cancel");
     }

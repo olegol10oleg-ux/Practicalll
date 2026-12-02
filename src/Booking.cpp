@@ -45,13 +45,13 @@ bool Booking::isActive() const
     return status == PENDING || status == CONFIRMED;
 }
 
-int32_t Booking::getTotalPrice() const
+int64_t Booking::getTotalPrice() const
 {
     if (excursion == nullptr)
     {
         return 0;
     }
-    return excursion->getPrice() * seatsCount;
+    return static_cast<int64_t>(excursion->getPrice()) * seatsCount;
 }
 
 bool Booking::confirm()
@@ -93,8 +93,9 @@ std::string Booking::getStatusString() const
 
 std::string Booking::getInfo() const
 {
-    std::string total = std::to_string(getTotalPrice() / 100) + ".";
-    int32_t cents = getTotalPrice() % 100;
+    const int64_t totalPrice = getTotalPrice();
+    std::string total = std::to_string(totalPrice / 100) + ".";
+    const int64_t cents = totalPrice % 100;
     if (cents < 10)
     {
         total += "0";

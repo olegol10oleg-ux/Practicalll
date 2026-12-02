@@ -285,6 +285,11 @@ Booking *TourService::bookExcursion(Client *client, Excursion *excursion, int32_
         fail("Seats count must be positive");
         return nullptr;
     }
+    if (seats > excursion->getMaxSeats())
+    {
+        fail("Requested seats exceed excursion capacity");
+        return nullptr;
+    }
     if (!excursion->hasEnoughSeats(seats))
     {
         Group *group = findGroupFor(excursion);
@@ -475,7 +480,12 @@ bool TourService::completeGroup(Group *group)
     {
         return fail("Group not found");
     }
-    return groupStep(group->complete(), group, "excursion completed");
+    bool ok = groupStep(group->complete(), group, "excursion completed");
+    if (ok)
+    {
+        clearWaitList(group->getExcursion());
+    }
+    return ok;
 }
 bool TourService::guideRefuse(Group *group)
 {
