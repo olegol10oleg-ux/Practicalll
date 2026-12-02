@@ -1,5 +1,6 @@
 #ifndef PRACTICA_COLLEGE_PERSON_H
 #define PRACTICA_COLLEGE_PERSON_H
+
 #include <cstdint>
 #include <string>
 
@@ -17,12 +18,9 @@ public:
     void setPhone(const std::string& newPhone);
 
     virtual std::string getInfo() const = 0;
-
 protected:
     int32_t id;
     std::string name;
     std::string phone;
 };
-
-
 #endif

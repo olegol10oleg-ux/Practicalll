@@ -1,5 +1,6 @@
 #ifndef PRACTICA_COLLEGE_GROUP_H
 #define PRACTICA_COLLEGE_GROUP_H
+
 #include "Excursion.h"
 #include "Vehicle.h"
 #include "Booking.h"
@@ -48,7 +49,6 @@ public:
 
     std::string getStatusString() const;
     std::string getInfo() const;
-
 private:
     bool fail(const std::string &message);
     void releaseResources();
@@ -62,6 +62,4 @@ private:
     std::string lastError;
     std::string cancelReason;
 };
-
-
 #endif

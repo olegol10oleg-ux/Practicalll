@@ -1,7 +1,4 @@
 #include "../include/models/Guide.h"
-#include <string>
-#include <vector>
-#include <cstdint>
 
 Guide::Guide(int32_t id, const std::string& name, const std::string& phone,
              const std::vector<std::string>& languages, int32_t rating)
@@ -17,12 +14,10 @@ Guide::Guide(int32_t id, const std::string& name, const std::string& phone,
         this->rating = 0;
     }
 }
-
 const std::vector<std::string>& Guide::getLanguages() const
 {
     return languages;
 }
-
 void Guide::addLanguages(const std::string& language)
 {
     if (!speaks(language))
@@ -30,7 +25,6 @@ void Guide::addLanguages(const std::string& language)
         languages.emplace_back(language);
     }
 }
-
 bool Guide::speaks(const std::string& language) const
 {
     for (const auto& i : languages)
@@ -46,7 +40,6 @@ int32_t Guide::getRating() const
 {
     return rating;
 }
-
 bool Guide::setRating(int32_t newRating)
 {
     if (newRating < 0 || newRating > 500)
@@ -56,7 +49,6 @@ bool Guide::setRating(int32_t newRating)
     rating = newRating;
     return true;
 }
-
 bool Guide::isAvailable(const Date& date) const
 {
     for (const auto& x : busyDates)
@@ -96,7 +88,6 @@ const std::vector<Date>& Guide::getBusyDates() const
 {
     return busyDates;
 }
-
 std::string Guide::getInfo() const
 {
     std::string cents = std::to_string(rating % 100);
@@ -104,7 +95,6 @@ std::string Guide::getInfo() const
     {
         cents = "0" + cents;
     }
-
     std::string result = "Guide #" + std::to_string(id) + ": " + name + ", phone: " + phone +
         ", rating: " + std::to_string(rating / 100) + "." + cents + ", languages: ";
     for (size_t i = 0; i < languages.size(); ++i)

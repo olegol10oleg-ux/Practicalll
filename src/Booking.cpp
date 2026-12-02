@@ -1,6 +1,4 @@
 #include "../include/models/Booking.h"
-#include <cstdint>
-
 
 Booking::Booking(int32_t id, Client* client, Excursion* excursion, int32_t seatsCount)
     : id(id), client(client), excursion(excursion)

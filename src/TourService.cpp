@@ -5,8 +5,6 @@ static bool isClosedForBookings(const Group *group)
     GroupStatus s = group->getStatus();
     return s == GroupStatus::READY || s == GroupStatus::IN_PROGRESS || s == GroupStatus::COMPLETED;
 }
-
-
 static void sortGuidesByRating(std::vector<Guide *> &items)
 {
     for (size_t i = 1; i < items.size(); ++i)
@@ -21,8 +19,6 @@ static void sortGuidesByRating(std::vector<Guide *> &items)
         items[j] = current;
     }
 }
-
-
 static void sortVehiclesByCapacity(std::vector<Vehicle *> &items)
 {
     for (size_t i = 1; i < items.size(); ++i)
@@ -42,17 +38,14 @@ bool TourService::fail(const std::string &message)
     lastMessage = message;
     return false;
 }
-
 void TourService::log(const std::string &text)
 {
     history.push(text);
 }
-
 const std::string &TourService::getLastMessage() const
 {
     return lastMessage;
 }
-
 std::vector<std::string> TourService::getRecentLog(size_t count) const
 {
     std::stack<std::string> copy = history;
@@ -88,9 +81,8 @@ Client *TourService::addClient(const std::string &name, const std::string &phone
     log(lastMessage);
     return client;
 }
-
 Guide *TourService::addGuide(const std::string &name, const std::string &phone,
-                             const std::vector<std::string> &languages, int32_t rating)
+        const std::vector<std::string> &languages, int32_t rating)
 {
     if (name.empty())
     {
@@ -113,7 +105,6 @@ Guide *TourService::addGuide(const std::string &name, const std::string &phone,
     log(lastMessage);
     return guide;
 }
-
 Vehicle *TourService::addVehicle(const std::string &model, int32_t capacity)
 {
     if (model.empty())
@@ -132,9 +123,8 @@ Vehicle *TourService::addVehicle(const std::string &model, int32_t capacity)
     log(lastMessage);
     return vehicle;
 }
-
 Excursion *TourService::addExcursion(const std::string &title, const Date &date,
-                                     int32_t price, int32_t maxSeats, int32_t minSeats)
+        int32_t price, int32_t maxSeats, int32_t minSeats)
 {
     if (title.empty())
     {
@@ -184,7 +174,6 @@ Guide *TourService::findGuide(int32_t id) const
     }
     return nullptr;
 }
-
 Vehicle *TourService::findVehicle(int32_t id) const
 {
     for (const auto &item : vehicles)
@@ -196,7 +185,6 @@ Vehicle *TourService::findVehicle(int32_t id) const
     }
     return nullptr;
 }
-
 Excursion *TourService::findExcursion(int32_t id) const
 {
     for (const auto &item : excursions)
@@ -219,7 +207,6 @@ Booking *TourService::findBooking(int32_t id) const
     }
     return nullptr;
 }
-
 Group *TourService::findGroup(int32_t id) const
 {
     for (const auto &item : groups)
@@ -257,7 +244,6 @@ Booking *TourService::createBooking(Client *client, Excursion *excursion, int32_
         fail("Group #" + std::to_string(group->getId()) + " is already closed for new bookings");
         return nullptr;
     }
-
     bookings.push_back(std::make_unique<Booking>(nextBookingId++, client, excursion, seats));
     Booking *booking = bookings.back().get();
     if (!booking->isActive())
@@ -266,7 +252,6 @@ Booking *TourService::createBooking(Client *client, Excursion *excursion, int32_
         fail("Not enough free seats");
         return nullptr;
     }
-
     bool newGroup = false;
     if (group == nullptr)
     {
@@ -288,7 +273,6 @@ Booking *TourService::createBooking(Client *client, Excursion *excursion, int32_
     }
     return booking;
 }
-
 Booking *TourService::bookExcursion(Client *client, Excursion *excursion, int32_t seats)
 {
     if (client == nullptr || excursion == nullptr)
@@ -315,7 +299,6 @@ Booking *TourService::bookExcursion(Client *client, Excursion *excursion, int32_
         log(lastMessage);
         return nullptr;
     }
-
     Booking *booking = createBooking(client, excursion, seats);
     if (booking != nullptr)
     {
@@ -324,7 +307,6 @@ Booking *TourService::bookExcursion(Client *client, Excursion *excursion, int32_
     }
     return booking;
 }
-
 bool TourService::cancelBooking(int32_t bookingId)
 {
     Booking *booking = findBooking(bookingId);
@@ -336,7 +318,6 @@ bool TourService::cancelBooking(int32_t bookingId)
     {
         return fail("Booking is already cancelled");
     }
-
     Excursion *excursion = booking->getExcursion();
     Group *group = findGroupFor(excursion);
     if (group != nullptr)
@@ -348,14 +329,12 @@ bool TourService::cancelBooking(int32_t bookingId)
         }
         group->removeBooking(bookingId); // в закрытой (READY) группе бронь остается, но неактивна
     }
-
     booking->cancel();
     lastMessage = "Booking #" + std::to_string(bookingId) + " cancelled, seats released";
     log(lastMessage);
     processWaitList(excursion);
     return true;
 }
-
 void TourService::processWaitList(Excursion *excursion)
 {
     std::string summary = lastMessage;
@@ -379,7 +358,6 @@ void TourService::processWaitList(Excursion *excursion)
     }
     lastMessage = summary;
 }
-
 void TourService::clearWaitList(Excursion *excursion)
 {
     size_t count = waitList.size();
@@ -393,7 +371,6 @@ void TourService::clearWaitList(Excursion *excursion)
         }
     }
 }
-
 std::vector<Guide *> TourService::findAvailableGuides(const Date &date, const std::string &language) const
 {
     std::vector<Guide *> result;
@@ -407,7 +384,6 @@ std::vector<Guide *> TourService::findAvailableGuides(const Date &date, const st
     sortGuidesByRating(result);
     return result;
 }
-
 std::vector<Vehicle *> TourService::findSuitableVehicles(const Date &date, int32_t seats) const
 {
     std::vector<Vehicle *> result;
@@ -431,7 +407,6 @@ bool TourService::groupStep(bool ok, Group *group, const std::string &successTex
     log(lastMessage);
     return true;
 }
-
 bool TourService::assignGuide(Group *group, Guide *guide, const std::string &language)
 {
     if (group == nullptr || guide == nullptr)
@@ -441,7 +416,6 @@ bool TourService::assignGuide(Group *group, Guide *guide, const std::string &lan
     bool ok = group->assignGuide(guide, language);
     return groupStep(ok, group, "guide " + guide->getName() + " assigned");
 }
-
 bool TourService::autoAssignGuide(Group *group, const std::string &language)
 {
     if (group == nullptr)
@@ -456,7 +430,6 @@ bool TourService::autoAssignGuide(Group *group, const std::string &language)
     }
     return assignGuide(group, candidates.front(), language); // лучший по рейтингу
 }
-
 bool TourService::assignVehicle(Group *group, Vehicle *vehicle)
 {
     if (group == nullptr || vehicle == nullptr)
@@ -466,7 +439,6 @@ bool TourService::assignVehicle(Group *group, Vehicle *vehicle)
     bool ok = group->assignVehicle(vehicle);
     return groupStep(ok, group, "vehicle " + vehicle->getModel() + " assigned");
 }
-
 bool TourService::autoAssignVehicle(Group *group)
 {
     if (group == nullptr)
@@ -481,7 +453,6 @@ bool TourService::autoAssignVehicle(Group *group)
     }
     return assignVehicle(group, candidates.front()); // самый маленький подходящий
 }
-
 bool TourService::markReady(Group *group)
 {
     if (group == nullptr)
@@ -490,7 +461,6 @@ bool TourService::markReady(Group *group)
     }
     return groupStep(group->markReady(), group, "ready, all bookings confirmed");
 }
-
 bool TourService::startGroup(Group *group)
 {
     if (group == nullptr)
@@ -499,7 +469,6 @@ bool TourService::startGroup(Group *group)
     }
     return groupStep(group->start(), group, "excursion started");
 }
-
 bool TourService::completeGroup(Group *group)
 {
     if (group == nullptr)
@@ -508,7 +477,6 @@ bool TourService::completeGroup(Group *group)
     }
     return groupStep(group->complete(), group, "excursion completed");
 }
-
 bool TourService::guideRefuse(Group *group)
 {
     if (group == nullptr)
@@ -523,7 +491,6 @@ bool TourService::guideRefuse(Group *group)
     }
     return ok;
 }
-
 bool TourService::cancelGroup(Group *group, const std::string &reason)
 {
     if (group == nullptr)
@@ -538,7 +505,6 @@ bool TourService::cancelGroup(Group *group, const std::string &reason)
     }
     return ok;
 }
-
 bool TourService::cancelGroupIfNotEnoughSeats(Group *group)
 {
     if (group == nullptr)

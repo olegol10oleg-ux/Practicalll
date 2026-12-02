@@ -1,53 +1,41 @@
 #include "../include/models/Group.h"
-#include <string>
-#include <vector>
-#include <cstdint>
 
 Group::Group(int32_t id, Excursion *excursion)
     : id(id), excursion(excursion)
 {
 }
-
 int32_t Group::getId() const
 {
     return id;
 }
-
 Excursion *Group::getExcursion() const
 {
     return excursion;
 }
-
 Guide *Group::getGuide() const
 {
     return guide;
 }
-
 Vehicle *Group::getVehicle() const
 {
     return vehicle;
 }
-
 GroupStatus Group::getStatus() const
 {
     return status;
 }
-
 const std::vector<Booking *> &Group::getBookings() const
 {
     return bookings;
 }
-
 const std::string &Group::getLastError() const
 {
     return lastError;
 }
-
 const std::string &Group::getCancelReason() const
 {
     return cancelReason;
 }
-
 int32_t Group::getTotalSeats() const
 {
     int32_t total = 0;
@@ -60,13 +48,11 @@ int32_t Group::getTotalSeats() const
     }
     return total;
 }
-
 bool Group::fail(const std::string &message)
 {
     lastError = message;
     return false;
 }
-
 void Group::releaseResources()
 {
     if (excursion != nullptr)
@@ -116,7 +102,6 @@ bool Group::addBooking(Booking *booking)
     bookings.push_back(booking);
     return true;
 }
-
 bool Group::removeBooking(int32_t bookingId)
 {
     if (status == GroupStatus::READY || status == GroupStatus::IN_PROGRESS ||
@@ -160,7 +145,6 @@ bool Group::assignGuide(Guide *newGuide, const std::string &language)
     status = GroupStatus::GUIDE_ASSIGNED;
     return true;
 }
-
 bool Group::guideRefuse()
 {
     if (guide == nullptr)
@@ -228,7 +212,6 @@ bool Group::start()
     status = GroupStatus::IN_PROGRESS;
     return true;
 }
-
 bool Group::complete()
 {
     if (status != GroupStatus::IN_PROGRESS)
@@ -261,7 +244,6 @@ bool Group::cancel(const std::string &reason)
     status = GroupStatus::CANCELLED;
     return true;
 }
-
 bool Group::cancelIfNotEnoughSeats()
 {
     if (excursion == nullptr || getTotalSeats() >= excursion->getMinSeats())
@@ -302,7 +284,6 @@ std::string Group::getStatusString() const
     }
     return result;
 }
-
 std::string Group::getInfo() const
 {
     std::string guideName = "-";
@@ -320,7 +301,6 @@ std::string Group::getInfo() const
     {
         excursionTitle = excursion->getTittle();
     }
-
     std::string result = "Group #" + std::to_string(id) +
                          ", excursion: " + excursionTitle +
                          ", status: " + getStatusString() +

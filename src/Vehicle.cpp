@@ -1,7 +1,4 @@
 #include "../include/models/Vehicle.h"
-#include <vector>
-#include <string>
-#include <cstdint>
 
 Vehicle::Vehicle(int32_t id, const std::string& model, int32_t capacity)
     : id(id), model(model), capacity(capacity)
@@ -21,12 +18,10 @@ int32_t Vehicle::getId() const
 {
     return id;
 }
-
 const std::string& Vehicle::getModel() const
 {
     return model;
 }
-
 int32_t Vehicle::getCapacity() const
 {
     return capacity;

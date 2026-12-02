@@ -1,5 +1,6 @@
 #include "../include/services/TourService.h"
-#include <cstdlib>
+
+#include <cstdint>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -15,7 +16,6 @@ static std::string readLine(const std::string &prompt)
     }
     return line;
 }
-
 static std::string readNonEmpty(const std::string &prompt)
 {
     while (true)
@@ -28,7 +28,6 @@ static std::string readNonEmpty(const std::string &prompt)
         std::cout << "Value cannot be empty." << std::endl;
     }
 }
-
 static int32_t readInt(const std::string &prompt, int32_t min, int32_t max)
 {
     while (true)
@@ -49,12 +48,10 @@ static int32_t readInt(const std::string &prompt, int32_t min, int32_t max)
         std::cout << "Enter a number from " << min << " to " << max << "." << std::endl;
     }
 }
-
 static bool isLeapYear(int32_t y)
 {
     return (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
 }
-
 static int32_t daysInMonth(int32_t m, int32_t y)
 {
     if (m == 2)
@@ -71,7 +68,6 @@ static int32_t daysInMonth(int32_t m, int32_t y)
     }
     return 31;
 }
-
 static Date readDate()
 {
     while (true)
@@ -86,7 +82,6 @@ static Date readDate()
         std::cout << "This month has fewer days. Enter the date again." << std::endl;
     }
 }
-
 static std::vector<std::string> splitList(const std::string &text)
 {
     std::vector<std::string> result;
@@ -110,7 +105,6 @@ static std::vector<std::string> splitList(const std::string &text)
     }
     return result;
 }
-
 static void report(bool ok, const TourService &service)
 {
     if (ok)
@@ -122,7 +116,6 @@ static void report(bool ok, const TourService &service)
         std::cout << "[FAILED] " << service.getLastMessage() << std::endl;
     }
 }
-
 static void printClients(const TourService &s)
 {
     std::cout << "--- Clients ---" << std::endl;
@@ -135,7 +128,6 @@ static void printClients(const TourService &s)
         std::cout << c->getInfo() << std::endl;
     }
 }
-
 static void printGuides(const TourService &s)
 {
     std::cout << "--- Guides ---" << std::endl;
@@ -157,7 +149,6 @@ static void printGuides(const TourService &s)
         std::cout << std::endl;
     }
 }
-
 static void printVehicles(const TourService &s)
 {
     std::cout << "--- Vehicles ---" << std::endl;
@@ -179,7 +170,6 @@ static void printVehicles(const TourService &s)
         std::cout << std::endl;
     }
 }
-
 static void printExcursions(const TourService &s)
 {
     std::cout << "--- Excursions ---" << std::endl;
@@ -192,7 +182,6 @@ static void printExcursions(const TourService &s)
         std::cout << e->getInfo() << std::endl;
     }
 }
-
 static void printBookings(const TourService &s)
 {
     std::cout << "--- Bookings ---" << std::endl;
@@ -218,7 +207,6 @@ static void printGroups(const TourService &s)
         std::cout << g->getInfo() << std::endl;
     }
 }
-
 static void printWaitList(const TourService &s)
 {
     std::cout << "--- Waiting list (first in line first) ---" << std::endl;
@@ -234,7 +222,6 @@ static void printWaitList(const TourService &s)
                   << entries[i].excursion->getTittle() << "\"" << std::endl;
     }
 }
-
 static void printLog(const TourService &s)
 {
     std::cout << "--- Event log (newest first, last 15) ---" << std::endl;
@@ -248,7 +235,6 @@ static void printLog(const TourService &s)
         std::cout << "* " << line << std::endl;
     }
 }
-
 static void addClientMenu(TourService &s)
 {
     std::string name = readNonEmpty("Name: ");
@@ -256,7 +242,6 @@ static void addClientMenu(TourService &s)
     std::string email = readLine("Email: ");
     report(s.addClient(name, phone, email) != nullptr, s);
 }
-
 static void addGuideMenu(TourService &s)
 {
     std::string name = readNonEmpty("Name: ");
@@ -265,14 +250,12 @@ static void addGuideMenu(TourService &s)
     int32_t rating = readInt("Rating in hundredths, 0-500 (480 = 4.80): ", 0, 500);
     report(s.addGuide(name, phone, languages, rating) != nullptr, s);
 }
-
 static void addVehicleMenu(TourService &s)
 {
     std::string model = readNonEmpty("Model: ");
     int32_t capacity = readInt("Capacity (seats): ", 1, 500);
     report(s.addVehicle(model, capacity) != nullptr, s);
 }
-
 static void addExcursionMenu(TourService &s)
 {
     std::string title = readNonEmpty("Title: ");
@@ -283,7 +266,6 @@ static void addExcursionMenu(TourService &s)
     int32_t minSeats = readInt("Min seats to hold the excursion: ", 0, maxSeats);
     report(s.addExcursion(title, date, price * 100, maxSeats, minSeats) != nullptr, s);
 }
-
 static void bookMenu(TourService &s)
 {
     printClients(s);
@@ -305,7 +287,6 @@ static void bookMenu(TourService &s)
     bool inQueue = booking == nullptr && s.getLastMessage().find("waiting list") != std::string::npos;
     report(booking != nullptr || inQueue, s);
 }
-
 static void cancelBookingMenu(TourService &s)
 {
     printBookings(s);
@@ -320,7 +301,6 @@ static void cancelBookingMenu(TourService &s)
     }
     report(s.cancelBooking(id), s);
 }
-
 static void groupActions(TourService &s, Group *group)
 {
     while (true)
@@ -395,7 +375,6 @@ static void groupActions(TourService &s, Group *group)
         }
     }
 }
-
 static void groupMenu(TourService &s)
 {
     while (true)
@@ -420,7 +399,6 @@ static void groupMenu(TourService &s)
         groupActions(s, group);
     }
 }
-
 int main()
 {
     TourService service;
@@ -429,18 +407,18 @@ int main()
     while (true)
     {
         std::cout << std::endl << "Main menu:" << std::endl
-                     << " 1. Add client" << std::endl
-                     << " 2. Add guide" << std::endl
-                     << " 3. Add vehicle" << std::endl
-                     << " 4. Add excursion" << std::endl
-                     << " 5. Book excursion" << std::endl
-                     << " 6. Cancel booking" << std::endl
-                     << " 7. Group process (guide, vehicle, start, finish)" << std::endl
-                     << " 8. Show clients / guides / vehicles" << std::endl
-                     << " 9. Show excursions / bookings / groups" << std::endl
-                     << "10. Show waiting list" << std::endl
-                     << "11. Show event log" << std::endl
-                     << " 0. Exit" << std::endl;
+        << " 1. Add client" << std::endl
+        << " 2. Add guide" << std::endl
+        << " 3. Add vehicle" << std::endl
+        << " 4. Add excursion" << std::endl
+        << " 5. Book excursion" << std::endl
+        << " 6. Cancel booking" << std::endl
+        << " 7. Group process (guide, vehicle, start, finish)" << std::endl
+        << " 8. Show clients / guides / vehicles" << std::endl
+        << " 9. Show excursions / bookings / groups" << std::endl
+        << "10. Show waiting list" << std::endl
+        << "11. Show event log" << std::endl
+        << " 0. Exit" << std::endl;
         int32_t choice = readInt("> ", 0, 11);
         switch (choice)
         {

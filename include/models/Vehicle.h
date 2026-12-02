@@ -1,16 +1,16 @@
 #ifndef PRACTICA_COLLEGE_VEHICLE_H
 #define PRACTICA_COLLEGE_VEHICLE_H
+
 #include "Date.h"
 #include <vector>
 #include<string>
 #include <cstdint>
 
-
 class Vehicle
 {
 public:
     Vehicle(int32_t id, const std::string& model, int32_t capacity);
-     int32_t getId() const;
+    int32_t getId() const;
     const std::string& getModel() const;
     int32_t getCapacity() const;
 

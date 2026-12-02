@@ -1,8 +1,8 @@
 #ifndef PRACTICA_COLLEGE_DATE_H
 #define PRACTICA_COLLEGE_DATE_H
+
 #include <string>
 #include <cstdint>
-
 
 class Date
 {
@@ -21,8 +21,7 @@ public:
    {
       return day == other.day && month == other.month && year == other.year;
    }
-
-   [[nodiscard]] std::string toString() const
+   std::string toString() const
    {
       std::string d = std::to_string(day);
       std::string m = std::to_string(month);
@@ -36,6 +35,5 @@ public:
       }
       return d + "." + m + "." + std::to_string(year);
    }
-
 };
 #endif

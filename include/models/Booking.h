@@ -1,5 +1,6 @@
 #ifndef PRACTICA_COLLEGE_BOOKING_H
 #define PRACTICA_COLLEGE_BOOKING_H
+
 #include "Client.h"
 #include "Excursion.h"
 #include <string>
@@ -38,5 +39,4 @@ private:
     int32_t seatsCount = 0;
     BookingStatus status = PENDING;
 };
-
 #endif

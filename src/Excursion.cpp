@@ -1,6 +1,4 @@
 #include "../include/models/Excursion.h"
-#include <string>
-#include <cstdint>
 
 Excursion::Excursion(int32_t id, const std::string& tittle, const Date& date, int32_t price, int32_t maxSeats, int32_t minSeats)
     : id(id), tittle(tittle), date(date)
